@@ -30,6 +30,7 @@ export type Database = {
           rc: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -72,6 +73,7 @@ export type Database = {
           phone: string | null
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           agency_id: string
           created_at?: string
@@ -109,6 +111,7 @@ export type Database = {
           entity_id: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string | null
@@ -137,7 +140,7 @@ export type Database = {
           end_date: string
           estimate: number
           full_name: string
-          history: Json
+          history: NonNullable<Json>
           id: string
           id_card_path: string | null
           license_path: string | null
@@ -147,6 +150,7 @@ export type Database = {
           start_date: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           agency_id?: string | null
           car_id?: string | null
@@ -156,7 +160,7 @@ export type Database = {
           end_date: string
           estimate?: number
           full_name: string
-          history?: Json
+          history?: NonNullable<Json>
           id?: string
           id_card_path?: string | null
           license_path?: string | null
@@ -175,7 +179,7 @@ export type Database = {
           end_date?: string
           estimate?: number
           full_name?: string
-          history?: Json
+          history?: NonNullable<Json>
           id?: string
           id_card_path?: string | null
           license_path?: string | null
@@ -222,6 +226,7 @@ export type Database = {
           status: string
           total: number
         }
+        ComputedFields: never
         Insert: {
           car_id: string
           created_at?: string
@@ -281,6 +286,7 @@ export type Database = {
           transmission: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           agency_id?: string | null
           category?: string
@@ -343,6 +349,7 @@ export type Database = {
           status: string
           total: number
         }
+        ComputedFields: never
         Insert: {
           agency_id?: string | null
           booking_id?: string | null
@@ -422,6 +429,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agency_id?: string | null
           city?: string | null
@@ -464,6 +472,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -490,6 +499,7 @@ export type Database = {
           title: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           car_id?: string | null
           contract_id?: string | null
@@ -552,6 +562,7 @@ export type Database = {
           ref: number
           spent_at: string
         }
+        ComputedFields: never
         Insert: {
           agency_id?: string | null
           amount: number
@@ -603,6 +614,7 @@ export type Database = {
           status: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           car_id: string
           cost?: number
@@ -646,6 +658,7 @@ export type Database = {
           priority: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -689,6 +702,7 @@ export type Database = {
           paid_at: string
           ref: number
         }
+        ComputedFields: never
         Insert: {
           agency_id?: string | null
           amount: number
@@ -744,6 +758,7 @@ export type Database = {
           id: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -766,6 +781,7 @@ export type Database = {
           login_email: string
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_email: string
@@ -787,6 +803,7 @@ export type Database = {
           id: number
           visitors: number
         }
+        ComputedFields: never
         Insert: {
           id?: number
           visitors?: number
@@ -803,6 +820,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -822,8 +840,8 @@ export type Database = {
     Functions: {
       _req_log: { Args: { p_id: string; p_step: string }; Returns: undefined }
       approve_contract: { Args: { p_id: string }; Returns: undefined }
-      bump_visitors: { Args: never; Returns: number }
-      count_registered: { Args: never; Returns: number }
+      bump_visitors: { Args: Record<PropertyKey, never>; Returns: number }
+      count_registered: { Args: Record<PropertyKey, never>; Returns: number }
       has_any_role: {
         Args: {
           _roles: Database["public"]["Enums"]["app_role"][]
@@ -840,8 +858,8 @@ export type Database = {
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       latest_request_ref: { Args: { p_phone: string }; Returns: number }
-      my_customer_id: { Args: never; Returns: string }
-      my_display_email: { Args: never; Returns: string }
+      my_customer_id: { Args: Record<PropertyKey, never>; Returns: string }
+      my_display_email: { Args: Record<PropertyKey, never>; Returns: string }
       prepare_contract: { Args: { p_id: string }; Returns: string }
       resolve_role_login: {
         Args: { p_email: string; p_password: string }
